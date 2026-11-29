@@ -1,0 +1,32 @@
+{
+  "name": "ATELIER — Daily Fashion, Design & Industry Intelligence",
+  "short_name": "ATELIER",
+  "description": "High-fashion editorial daily news, Indian textile craft dossiers, interactive design lexicon, daily creative briefs, and a personal moodboard PWA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F9F8F6",
+  "theme_color": "#111111",
+  "orientation": "any",
+  "categories": ["lifestyle", "news", "magazines", "design"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

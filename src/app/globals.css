@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-alabaster: #F9F8F6;
+  --color-ink: #111111;
+  --color-stone-muted: #6E6A63;
+  --color-terracotta: #B84A39;
+  --color-olive: #556146;
+  --color-runway: #0D0D0D;
+  --color-ivory: #F4F2EE;
+}
+
+:root {
+  --bg-canvas: #F9F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --text-primary: #111111;
+  --text-muted: #6E6A63;
+  --border-hairline: #E5E0D6;
+  --accent-primary: #B84A39;
+  --accent-secondary: #556146;
+}
+
+.dark {
+  --bg-canvas: #0D0D0D;
+  --bg-surface: #151514;
+  --bg-subtle: #1D1C1A;
+  --text-primary: #F4F2EE;
+  --text-muted: #9B958B;
+  --border-hairline: #272522;
+  --accent-primary: #D46552;
+  --accent-secondary: #83926D;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background-color: #B84A39;
+  color: #F9F8F6;
+}
+
+/* Editorial hairlines */
+.editorial-border {
+  border-color: var(--border-hairline);
+}
+
+.bg-canvas {
+  background-color: var(--bg-canvas);
+}
+
+.bg-surface {
+  background-color: var(--bg-surface);
+}
+
+.bg-subtle {
+  background-color: var(--bg-subtle);
+}
+
+.text-primary-ink {
+  color: var(--text-primary);
+}
+
+.text-muted-stone {
+  color: var(--text-muted);
+}
+
+.text-accent {
+  color: var(--accent-primary);
+}
+
+/* 3D Flashcard utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Shimmering editorial skeleton */
+@keyframes atelier-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.editorial-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.editorial-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: atelier-shimmer 1.8s infinite;
+}
+
+.dark .editorial-shimmer::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    transparent 100%
+  );
+}
+
+/* Hide scrollbars cleanly for horizontal pill bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area helper for iOS/Android floating glass nav */
+.pb-safe-nav {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-shimmer::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

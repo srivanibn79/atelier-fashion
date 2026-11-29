@@ -1,0 +1,31 @@
+ATELIER — Daily Fashion, Design & Industry Intelligence
+========================================================
+
+Prerequisites
+-------------
+- Node.js 18 or newer (https://nodejs.org)
+
+How to Run Locally
+------------------
+1. Open Terminal (macOS/Linux) or Command Prompt / PowerShell (Windows).
+2. Navigate into the unzipped `atelier` folder:
+
+   cd atelier
+
+3. Install dependencies and start the app:
+
+   npm install && npm run dev
+
+4. Open your browser to:
+
+   http://localhost:3000
+
+Production Build (Optional)
+---------------------------
+   npm run build && npm run start
+
+Installing as a PWA
+-------------------
+- iOS (Safari): Tap Share -> "Add to Home Screen"
+- Android (Chrome): Tap Menu -> "Install app"
+- macOS / Windows (Chrome or Edge): Click the install icon in the address bar
