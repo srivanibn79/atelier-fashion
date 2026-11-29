@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   description:
     "An editorial daily fashion, design, and industry intelligence hub featuring live global wire feeds, Indian textile archives, interactive 3D lexicon flashcards, daily creative briefs, and a personal moodboard.",
   applicationName: "ATELIER",
+  verification: {
+    google: "ZYsXlhhwgrYfkBXqhuz9WIbXEUD9JOFYSe1xZoHl3mo",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
