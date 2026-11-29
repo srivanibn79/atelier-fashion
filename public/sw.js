@@ -1,12 +1,12 @@
-const STATIC_CACHE = "atelier-static-v2";
+const STATIC_CACHE = "atelier-static-v3";
 const API_CACHE = "atelier-feed-v2";
 
 const PRECACHE_URLS = [
   "/",
-  "/manifest.json",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/apple-touch-icon.png",
+  "/manifest.webmanifest",
+  "/icon.png",
+  "/apple-icon.png",
+  "/atelier-logo.png",
 ];
 
 self.addEventListener("install", (event) => {

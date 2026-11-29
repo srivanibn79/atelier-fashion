@@ -18,11 +18,13 @@ const plusJakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const SITE_URL = "https://atelier-fashion-azure.vercel.app/";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "ATELIER — Daily Fashion, Design & Industry Intelligence",
   description:
     "An editorial daily fashion, design, and industry intelligence hub featuring live global wire feeds, Indian textile archives, interactive 3D lexicon flashcards, daily creative briefs, and a personal moodboard.",
-  manifest: "/manifest.json",
   applicationName: "ATELIER",
   appleWebApp: {
     capable: true,
@@ -32,14 +34,28 @@ export const metadata: Metadata = {
   formatDetection: {
     telephone: false,
   },
-  icons: {
-    icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "ATELIER",
+    title: "ATELIER — Fashion, Design & Industry Intelligence",
+    description:
+      "An infinite fashion, design & industry intelligence platform spanning Past History, Present Industry, and Future Developments.",
+    images: [
+      {
+        url: "/atelier-logo.png",
+        width: 512,
+        height: 512,
+        alt: "ATELIER — Fashion, Design & Industry Intelligence",
+      },
     ],
-    apple: [
-      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "ATELIER — Fashion, Design & Industry Intelligence",
+    description:
+      "An infinite fashion, design & industry intelligence platform spanning Past History, Present Industry, and Future Developments.",
+    images: ["/atelier-logo.png"],
   },
 };
 
@@ -50,7 +66,35 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F9F8F6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0D0D0D" },
+    { media: "(prefers-color-scheme: dark)", color: "#0C0B0A" },
+  ],
+};
+
+const brandJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://atelier-fashion-azure.vercel.app/#organization",
+      name: "ATELIER",
+      url: "https://atelier-fashion-azure.vercel.app/",
+      logo: "https://atelier-fashion-azure.vercel.app/atelier-logo.png",
+      founder: {
+        "@type": "Person",
+        name: "Srivani B N",
+      },
+      sameAs: ["https://github.com/srivanibn79/atelier-fashion"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://atelier-fashion-azure.vercel.app/#website",
+      name: "ATELIER",
+      alternateName: "ATELIER — Fashion, Design & Industry Intelligence",
+      url: "https://atelier-fashion-azure.vercel.app/",
+      publisher: {
+        "@id": "https://atelier-fashion-azure.vercel.app/#organization",
+      },
+    },
   ],
 };
 
@@ -81,6 +125,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(brandJsonLd) }}
+        />
       </head>
       <body className="min-h-screen bg-canvas text-primary-ink antialiased selection:bg-[#B84A39] selection:text-white">
         <Providers>{children}</Providers>

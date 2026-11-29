@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Moon, Sun, Sparkles, RefreshCw, Search } from "lucide-react";
 import { useTheme } from "./Providers";
 import { SyncAccountButton } from "./SyncAccountButton";
+import { AtelierLogo } from "./AtelierLogo";
 import type { SyncStatus } from "@/lib/storage";
 import type { NavTab } from "@/types";
 import { cn } from "@/lib/utils";
@@ -99,17 +100,21 @@ export function EditorialHeader({
 
       {/* Main masthead & navigation */}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 py-3.5 md:py-4">
-        {/* Wordmark */}
+        {/* Brand Emblem & Wordmark */}
         <button
           type="button"
           onClick={() => onSelectTab("home")}
-          className="group flex flex-col items-start text-left cursor-pointer"
+          className="group flex items-center gap-2.5 sm:gap-3 text-left cursor-pointer"
+          aria-label="ATELIER Home"
         >
-          <span className="font-serif text-3xl sm:text-4xl font-semibold tracking-[0.14em] leading-none text-primary-ink">
-            ATELIER
-          </span>
-          <span className="mt-0.5 text-[9px] sm:text-[10px] uppercase tracking-[0.26em] text-muted-stone">
-            Fashion · Design · Industry Intelligence
+          <AtelierLogo className="h-9 w-7 sm:h-11 sm:w-8.5 transition-transform duration-300 group-hover:scale-[1.04]" />
+          <span className="flex flex-col items-start">
+            <span className="font-serif text-3xl sm:text-4xl font-semibold tracking-[0.14em] leading-none text-primary-ink">
+              ATELIER
+            </span>
+            <span className="mt-0.5 text-[9px] sm:text-[10px] uppercase tracking-[0.26em] text-muted-stone">
+              Fashion · Design · Industry Intelligence
+            </span>
           </span>
         </button>
 

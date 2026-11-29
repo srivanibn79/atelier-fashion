@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+import { AtelierLogo } from "./AtelierLogo";
 
 const GITHUB_REPO_URL = "https://github.com/srivanibn79/atelier-fashion";
 
@@ -15,9 +16,12 @@ export function EditorialFooter() {
         {/* Masthead & Wire Credits */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-serif text-2xl font-semibold tracking-[0.16em] text-primary-ink">
-              ATELIER
-            </p>
+            <div className="inline-flex items-center gap-2">
+              <AtelierLogo className="h-7 w-5.5" />
+              <p className="font-serif text-2xl font-semibold tracking-[0.16em] text-primary-ink">
+                ATELIER
+              </p>
+            </div>
             <p className="mt-1 text-xs text-muted-stone">
               ATELIER — Daily Fashion, Design &amp; Industry Intelligence ·
               Curated across global runways, architecture, and Indian textile
