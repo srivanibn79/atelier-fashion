@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { EditorialHeader } from "@/components/EditorialHeader";
+import { EditorialFooter } from "@/components/EditorialFooter";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
 import { NiftDailyCapsule } from "@/components/NiftDailyCapsule";
 import { FeedSection } from "@/components/FeedSection";
@@ -195,25 +196,8 @@ export default function AtelierHomePage() {
         )}
       </main>
 
-      {/* Editorial Footer */}
-      <footer className="border-t editorial-border bg-surface/60">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 py-8 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="font-serif text-2xl font-semibold tracking-[0.16em] text-primary-ink">
-              ATELIER
-            </p>
-            <p className="mt-1 text-xs text-muted-stone">
-              ATELIER — Daily Fashion, Design &amp; Industry Intelligence ·
-              Curated across global runways, architecture, and Indian textile
-              heritage.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.16em] text-muted-stone">
-            <span>BoF · Vogue · WWD · Dezeen</span>
-            <span>Vogue India · AD India · Homegrown</span>
-          </div>
-        </div>
-      </footer>
+      {/* Editorial Footer & Colophon */}
+      <EditorialFooter />
 
       {/* Reader Slide-Over Drawer */}
       <ArticleModal
